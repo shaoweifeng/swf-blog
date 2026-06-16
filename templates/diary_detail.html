@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ diary.title }} - 给凤凤的情书</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .top-bar {
+            background: #1a1a1a;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .top-bar .logo {
+            color: white;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        
+        .top-bar .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .top-bar .nav-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        
+        .top-bar .nav-links a:hover { color: white; }
+        
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        
+        .diary-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .diary-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .diary-meta .author {
+            font-size: 0.95rem;
+            color: #667eea;
+            font-weight: 500;
+        }
+        
+        .diary-meta .date {
+            font-size: 0.85rem;
+            color: #999;
+        }
+        
+        .diary-meta .tag {
+            padding: 3px 12px;
+            background: #f0f0ff;
+            color: #667eea;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        
+        .diary-content {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: #444;
+            margin-bottom: 30px;
+            white-space: pre-wrap;
+        }
+        
+        .diary-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .diary-images img {
+            width: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+            aspect-ratio: 4/3;
+        }
+        
+        .diary-actions {
+            display: flex;
+            gap: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            background: #f5f5f5;
+            color: #666;
+        }
+        
+        .action-btn:hover {
+            background: #eee;
+        }
+        
+        .action-btn.active {
+            background: #fff0f0;
+            color: #e94560;
+        }
+        
+        .action-btn .icon {
+            font-size: 1.1rem;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <a href="{% url 'home' %}" class="logo">Life is love</a>
+        <div class="nav-links">
+            <a href="{% url 'user_profile' %}">个人中心</a>
+            <a href="{% url 'logout' %}">退出</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <a href="javascript:history.back()" class="back-link">&larr; 返回</a>
+        
+        <div class="card">
+            <h1 class="diary-title">{{ diary.title }}</h1>
+            
+            <div class="diary-meta">
+                <span class="author">{{ diary.user.username }}</span>
+                <span class="date">{{ diary.created_at|date:"Y-m-d H:i" }}</span>
+                {% if diary.category_number %}
+                    <span class="tag">{{ diary.category_number.name }}</span>
+                {% endif %}
+            </div>
+            
+            <div class="diary-content">{{ diary.content }}</div>
+            
+            {% if images %}
+                <div class="diary-images">
+                    {% for img in images %}
+                        <img src="{{ img.image.url }}" alt="日记图片">
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <div class="diary-actions">
+                <a href="{% url 'like_diary' diary.id %}" class="action-btn {% if is_liked %}active{% endif %}">
+                    <span class="icon">{% if is_liked %}&#10084;{% else %}&#9825;{% endif %}</span>
+                    <span>{{ diary.likes.count }} 点赞</span>
+                </a>
+                <a href="{% url 'favorite_diary' diary.id %}" class="action-btn {% if is_favorited %}active{% endif %}">
+                    <span class="icon">{% if is_favorited %}&#9733;{% else %}&#9734;{% endif %}</span>
+                    <span>{{ diary.favorites.count }} 收藏</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
