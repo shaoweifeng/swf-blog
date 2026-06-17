@@ -5,7 +5,7 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("Loveswf", "0001_initial"),
+        ("app01_personal_blog", "0001_initial"),
     ]
 
     operations = [

@@ -69,7 +69,7 @@ class Migration(migrations.Migration):
                         blank=True,
                         null=True,
                         on_delete=django.db.models.deletion.SET_NULL,
-                        to="Loveswf.tag",
+                        to="app01_personal_blog.tag",
                         verbose_name="分类号",
                     ),
                 ),
@@ -98,7 +98,7 @@ class Migration(migrations.Migration):
                     models.ForeignKey(
                         on_delete=django.db.models.deletion.CASCADE,
                         related_name="images",
-                        to="Loveswf.diary",
+                        to="app01_personal_blog.diary",
                     ),
                 ),
             ],
@@ -155,7 +155,7 @@ class Migration(migrations.Migration):
                     models.ForeignKey(
                         on_delete=django.db.models.deletion.CASCADE,
                         related_name="favorites",
-                        to="Loveswf.diary",
+                        to="app01_personal_blog.diary",
                     ),
                 ),
                 (
@@ -189,7 +189,7 @@ class Migration(migrations.Migration):
                     models.ForeignKey(
                         on_delete=django.db.models.deletion.CASCADE,
                         related_name="likes",
-                        to="Loveswf.diary",
+                        to="app01_personal_blog.diary",
                     ),
                 ),
                 (

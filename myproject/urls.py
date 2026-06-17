@@ -21,7 +21,7 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path('', include('Loveswf.urls')),
+    path('', include('app01_personal_blog.urls')),
 ]
 
 # 开发环境下服务媒体文件
